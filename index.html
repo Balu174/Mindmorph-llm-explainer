@@ -12,7 +12,14 @@
 :root{--a:#5ce1ff;--v:#8b5cff;--g:20px;color-scheme:dark}
 @media(min-width:768px){:root{--g:35px}}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+html,body{
+  min-height:100%;
+  background:#000;
+  overflow-x:hidden;
+  overflow-y:auto;
+  font-family:Manrope,sans-serif;
+  color:#fff;
+}
 button,input{font:inherit;color:inherit}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fi .8s forwards}.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,3,12,.8),rgba(0,3,12,.5) 55%,rgba(0,3,12,.38)),linear-gradient(0deg,rgba(0,0,0,.65),transparent 35%,transparent 72%,rgba(0,0,0,.55))}#t,.sb,.sp,.tag,.note,.lb,.sm,.nl span,.nl p,nav,#eb{text-shadow:0 1px 12px rgba(0,0,0,.9)}.hero #t{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
 .gk{font-family:'Space Grotesk',Manrope,sans-serif}
