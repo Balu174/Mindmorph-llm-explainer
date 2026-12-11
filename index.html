@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore MINDMORPH, an interactive visual journey through how large language models process prompts—from tokens and vectors to attention, transformers, prediction, and AI limitations.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MINDMORPH — An Interactive Journey Through AI">
+<meta property="og:description" content="An interactive educational simulation explaining the journey behind an AI language-model conversation.">
+<title>MINDMORPH — An Interactive Journey Through AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--a:#5ce1ff;--v:#8b5cff;--g:20px;color-scheme:dark}
+@media(min-width:768px){:root{--g:35px}}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+button,input{font:inherit;color:inherit}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fi .8s forwards}.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,3,12,.8),rgba(0,3,12,.5) 55%,rgba(0,3,12,.38)),linear-gradient(0deg,rgba(0,0,0,.65),transparent 35%,transparent 72%,rgba(0,0,0,.55))}#t,.sb,.sp,.tag,.note,.lb,.sm,.nl span,.nl p,nav,#eb{text-shadow:0 1px 12px rgba(0,0,0,.9)}.hero #t{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.85))}
+.gk{font-family:'Space Grotesk',Manrope,sans-serif}
+#s{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#000}
+.af{opacity:0;animation:fu .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes sl{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@keyframes sr{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes sc{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes gv{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes gh{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes fl{to{transform:translateY(-3px)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes pk{0%{opacity:1;top:-30px}100%{opacity:1;top:62px;transform:scale(.3)}}
+@keyframes fy{to{transform:translateX(45vw);opacity:0}}
+@keyframes tn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes pu{50%{box-shadow:0 0 60px #5ce1ff88,inset 0 0 30px #8b5cff88}}
+#g div{position:absolute;opacity:0}
+.gv{top:0;height:100%;width:1px;background:rgba(255,255,255,.08);transform-origin:top;animation:gv 1.2s cubic-bezier(.16,1,.3,1) forwards}
+.gh{left:0;width:100%;height:1px;background:rgba(255,255,255,.08);transform-origin:left;animation:gh 1.2s cubic-bezier(.16,1,.3,1) forwards}
+.pl{animation:sc .7s cubic-bezier(.16,1,.3,1) forwards}
+.pl i,.pl b{position:absolute;background:rgba(255,255,255,.7);transform:translate(-50%,-50%)}
+.pl i{width:10px;height:1px}.pl b{width:1px;height:10px}
+nav{position:absolute;top:0;left:0;width:100%;display:flex;align-items:center;gap:40px;padding:20px var(--g);z-index:6}
+@media(min-width:768px){nav{padding:27px var(--g)}}
+.wm{font:400 18px/21px 'Space Grotesk',sans-serif;white-space:nowrap;letter-spacing:.04em}
+@media(min-width:768px){.wm{font-size:21px}}
+#nv,#rg{display:none;align-items:center}
+#nv{gap:20px}#rg{gap:12px;margin-left:auto;font-size:13px;line-height:15.6px}
+@media(min-width:1024px){#nv{display:flex}#hb{display:none!important}}
+@media(min-width:1280px){#rg{display:flex}}
+.ni{display:flex;gap:3px;font-size:13px;line-height:15.6px;cursor:pointer;transition:color .2s}
+.ni i{font-style:normal;color:rgba(92,225,255,.8)}.ni span{display:none}
+.ni.act span,.ni:hover span{display:inline}.ni.act,.ni:hover{color:var(--a)}
+.chip{background:var(--a);color:#000;border-radius:3px;padding:2px 5px}
+#hb{margin-left:auto;position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;font-size:22px}
+#hb span{position:absolute;transition:all .3s cubic-bezier(.76,0,.24,1)}
+#hb .x{opacity:0;transform:rotate(-90deg) scale(.5)}
+.op #hb .m{opacity:0;transform:rotate(90deg) scale(.5)}.op #hb .x{opacity:1;transform:none}
+#mn{position:fixed;inset:0;z-index:5;visibility:hidden;transition:all .5s cubic-bezier(.76,0,.24,1)}
+#mn.op{visibility:visible}
+#mn .bd{position:absolute;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);opacity:0;transition:opacity .5s cubic-bezier(.76,0,.24,1)}
+#mn.op .bd{opacity:1}
+#mn .pn{position:relative;height:100%;display:flex;flex-direction:column;gap:17px;padding:96px var(--g) 40px;opacity:0;transform:translateY(-16px);transition:all .5s cubic-bezier(.76,0,.24,1);overflow:auto}
+#mn.op .pn{opacity:1;transform:none}
+.mi{display:flex;gap:12px;align-items:center;font-size:22px;line-height:1.2;cursor:pointer;opacity:0;transform:translateX(-24px);transition:all .5s cubic-bezier(.76,0,.24,1)}
+#mn.op .mi{opacity:1;transform:none}
+.mi i{font-style:normal;font-size:14px;color:rgba(92,225,255,.8)}
+#eb{position:absolute;left:var(--g);top:74px;font-size:11px;letter-spacing:.14em;color:var(--a);z-index:2}
+#t{position:absolute;left:var(--g);top:92px;font:400 clamp(28px,6vw,46px)/1 'Space Grotesk',sans-serif;max-width:560px;z-index:2}
+#st{position:absolute;left:var(--g);right:var(--g);top:150px;bottom:76px;overflow:auto;z-index:2;scrollbar-width:none}
+#st::-webkit-scrollbar{display:none}
+@media(min-width:768px){#eb{top:88px}#t{top:106px}#st{top:178px;bottom:100px}}
+@media(min-width:1024px){#st{right:calc(var(--g) + 330px)}}
+.hero #eb{display:none}
+.hero #t{top:140px;font-size:clamp(38px,8vw,68px);background:linear-gradient(90deg,#fff,var(--a) 55%,var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero #st{top:215px}
+@media(min-width:640px){.hero #t{top:160px}.hero #st{top:235px}}
+@media(min-width:768px){.hero #t{top:178px}.hero #st{top:262px}}
+.sb{font-size:clamp(17px,2.4vw,22px);line-height:1.25;max-width:430px;margin-bottom:14px}
+.sp{font-size:13px;line-height:18px;color:rgba(255,255,255,.85);max-width:400px;margin-bottom:16px}
+.tag{font-size:11px;letter-spacing:.12em;color:var(--a)}
+.note{font-size:12px;line-height:17px;color:rgba(255,255,255,.8);margin-bottom:14px;max-width:520px}
+@media(min-width:1024px){.note{display:none}}
+.hero .note{display:none}
+#nodes{position:absolute;inset:0;pointer-events:none;display:none;z-index:1}
+@media(min-width:768px){.hero #nodes{display:block}}
+.sq{position:absolute;width:80px;height:80px;border:1px solid rgba(255,255,255,.8);opacity:0;animation:sc .7s cubic-bezier(.16,1,.3,1) forwards}
+.sq:after{content:"";position:absolute;inset:50% auto auto 50%;width:6px;height:6px;margin:-3px;background:var(--a);box-shadow:0 0 14px var(--a)}
+@media(min-width:1024px){.sq{width:100px;height:100px}}
+.nl{position:absolute;opacity:0;animation:sl .8s cubic-bezier(.16,1,.3,1) forwards}.nl.r{animation-name:sr}
+.nl span{font-size:13px;line-height:15.6px;white-space:nowrap;color:var(--a)}
+.nl p{font-size:11px;line-height:14px;margin-top:4px;color:rgba(255,255,255,.78)}
+.cl{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:fi .8s forwards}
+.bottom{position:absolute;left:var(--g);right:var(--g);bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;z-index:4}
+@media(min-width:768px){.bottom{bottom:35px}}
+.bg2{display:flex;gap:10px;flex-wrap:wrap}
+.cta{background:var(--a);color:#000;padding:10px 16px;display:flex;gap:10px;align-items:center;border:0;cursor:pointer;font-size:12px;line-height:15.6px;text-transform:uppercase;letter-spacing:.025em;font-weight:500;transition:background .2s}
+.cta:hover{background:#b8f0ff}
+@media(min-width:768px){.cta,.ghost{padding:12px 20px;font-size:13px}}
+.ghost{background:rgba(3,6,20,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);padding:9px 14px;cursor:pointer;font-size:12px;line-height:15.6px;text-transform:uppercase;letter-spacing:.025em;transition:all .2s}
+.ghost:hover,.ghost.on{border-color:var(--a);color:var(--a)}
+#ic{display:none;width:300px}
+@media(min-width:1024px){#ic{display:block}}
+.badge{display:inline-block;background:var(--a);color:#000;font-size:13px;line-height:15.6px;padding:2px 6px;margin-bottom:10px}
+.cb{position:relative;padding:20px;background:rgba(3,6,20,.82);backdrop-filter:blur(10px);clip-path:polygon(0 0,100% 0,100% 100%,30px 100%,0 calc(100% - 30px))}
+.cb svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cb p,.cb a{position:relative;font-size:13px}
+.cb p{line-height:18px;margin-bottom:18px}
+.cb a{color:var(--a);cursor:pointer;line-height:15.6px}.cb a:hover{text-decoration:underline}
+.glass{background:rgba(3,6,20,.76);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);padding:16px;max-width:560px;margin-bottom:14px}
+.lb{font-size:12px;line-height:15.6px;color:var(--a);letter-spacing:.08em;margin-bottom:8px;display:block}
+.sm{font-size:12px;line-height:17px;color:rgba(255,255,255,.75);margin-top:8px}
+.row{display:flex;gap:8px}.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input[type=text]{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.25);padding:11px 12px;font-size:14px;outline:0}
+input[type=text]:focus{border-color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{background:rgba(3,6,20,.5);border:1px solid rgba(255,255,255,.2);padding:4px 8px;font-size:11px;cursor:pointer;color:rgba(255,255,255,.7)}
+.chips button:hover{border-color:var(--v);color:#fff}
+.col{max-width:560px;display:flex;flex-direction:column;align-items:center}
+.col .glass{width:100%}
+.trk{position:relative;height:64px;width:2px;background:linear-gradient(var(--a),transparent)}
+.trk i{position:absolute;left:-6px;width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:0 0 18px var(--a);opacity:0}
+.trk i.go{animation:pk 1s ease-in forwards}
+.orb{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;background:radial-gradient(circle at 35% 30%,#b8f0ff,var(--a) 20%,var(--v) 60%,#1a0b4d);box-shadow:0 0 40px #5ce1ff55;animation:pu 3s infinite;color:#000;letter-spacing:.06em}
+.orb.hit{transform:scale(1.2);transition:.3s}
+.tw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-width:600px}
+.tb{backdrop-filter:blur(10px);box-shadow:inset 0 0 0 100px rgba(3,6,20,.6);padding:8px 10px;opacity:0;animation:sc .5s var(--d) cubic-bezier(.16,1,.3,1) forwards;background:hsla(calc(190 + var(--h)),90%,60%,.12);border:1px solid hsla(calc(190 + var(--h)),90%,65%,.6)}
+.tb b{display:block;font-weight:500;font-size:15px;white-space:pre}.tb small{font-size:10px;color:rgba(255,255,255,.5)}
+.fly .tb{animation:fy .8s calc(var(--d)/2) forwards}
+.ev2{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.er{display:flex;gap:4px;align-items:center;margin-bottom:6px;opacity:0;animation:fu .6s forwards}
+.er b{width:58px;font-size:12px;font-weight:500;white-space:pre;overflow:hidden}
+.er i{flex:1;min-width:0;font-style:normal;font-size:9px;text-align:center;padding:5px 0;animation:fl 2.4s ease-in-out infinite alternate}
+.map{width:300px;max-width:100%;border:1px solid rgba(255,255,255,.14);background:rgba(3,6,20,.76)}
+.map text,.att text{fill:#fff;font:11px Manrope}
+.att{width:100%;max-width:640px}.att line.f{stroke-dasharray:6 6;animation:dr 1s linear infinite reverse}
+.tf{max-width:520px}
+.ly{display:flex;gap:8px;align-items:center;margin-bottom:6px}.ly span{font-size:11px;width:22px;color:rgba(255,255,255,.5)}
+.bk{flex:1;background:rgba(3,6,20,.7);border:1px solid rgba(255,255,255,.3);padding:8px 4px;font-size:11px;cursor:pointer;transition:all .25s}
+.bk[data-k=f]{border-color:rgba(139,92,255,.7)}
+.bk.on{background:rgba(92,225,255,.3);box-shadow:0 0 18px #5ce1ff88;border-color:var(--a)}
+.ctx{font-size:14px;line-height:1.5}.ctx #gn{white-space:pre-wrap;color:var(--a)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--a);vertical-align:middle;margin-left:2px;animation:fi .6s infinite alternate}
+.cd{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 6px;border:1px solid transparent;transition:.2s}
+.cd span{width:90px;white-space:pre}.cd em{flex:1;height:6px;background:rgba(255,255,255,.1)}.cd em i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--a));transition:width .4s}
+.cd b{width:36px;text-align:right;font-weight:400}.cd.sel{border-color:var(--a);background:rgba(92,225,255,.1)}
+input[type=range]{accent-color:var(--a);vertical-align:middle;width:110px}
+label{font-size:12px}
+.cv{max-height:46vh;overflow:auto;max-width:620px;margin-bottom:12px;scrollbar-width:thin}
+.bb{max-width:520px;padding:10px 14px;border:1px solid rgba(255,255,255,.2);background:rgba(3,6,20,.8);backdrop-filter:blur(12px);margin-bottom:10px;font-size:14px;line-height:1.5}
+.bb.ai{border-color:rgba(139,92,255,.8);margin-left:auto;margin-right:0}
+.bt{white-space:pre-wrap}.tn{animation:tn .4s both}
+.mt{height:6px;background:rgba(255,255,255,.1)}.mt i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--v));transition:width .6s}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tc h3{font:500 18px 'Space Grotesk',sans-serif;margin-bottom:8px}.tc p{font-size:13px;line-height:19px;color:rgba(255,255,255,.75);margin-bottom:10px}
+.lc{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s forwards}
+.tbl{display:grid;grid-template-columns:70px 1fr 1fr;gap:1px;font-size:12px;line-height:16px}
+.tbl div{background:rgba(255,255,255,.05);padding:7px}.tbl .h{color:var(--a)}
+.fab{border:1px dashed #ff8fa3;padding:10px;font-size:13px;line-height:18px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g4 div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.2);padding:9px;font-size:12px;line-height:16px}.g4 b{display:block;color:var(--a);font-weight:500;margin-bottom:3px}
+
+button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+#nv .ni,#mn .mi{background:none;border:0;padding:0;text-align:left}
+#mn .mi{width:100%;font-family:inherit;font-weight:inherit;color:inherit}
+.cb button{color:var(--a);cursor:pointer;line-height:15.6px;font-size:13px;font-family:inherit;font-weight:inherit;background:none;border:0;padding:0;text-align:left}
+.cb button:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .bgv{display:none}
+}
+</style></head><body>
+<section id="s" class="hero">
+<video id="bgv" class="bgv" aria-hidden="true" tabindex="-1" src="mindmorph-background.mp4" autoplay muted loop playsinline></video><div class="scrim"></div><div id="g"></div><div id="nodes"></div>
+<nav aria-label="Primary navigation"><div class="wm af" style="animation-delay:200ms">MINDMORPH</div><div id="nv" role="group" aria-label="Journey stages"></div>
+<div id="rg" class="af" style="animation-delay:600ms"><span style="color:var(--a)">●</span><span>SIM_ACTIVE</span><span style="color:var(--a)">[ ILLUSTRATIVE ]</span><span style="margin-left:20px">STAGE:</span><span class="chip" id="sn">01/10</span></div>
+<button id="hb" type="button" aria-label="Toggle journey menu" aria-controls="mn" aria-expanded="false"><span class="m">☰</span><span class="x">✕</span></button></nav>
+<div id="mn" role="navigation" aria-label="Journey stages" aria-hidden="true"><div class="bd"></div><div class="pn" id="mp"></div></div>
+<div id="eb"></div><h1 id="t" aria-live="polite" aria-atomic="true"></h1>
+<main id="st" aria-label="Current learning stage" tabindex="-1"></main>
+<div class="bottom"><div class="bg2"><button class="cta af" id="b1" style="animation-delay:900ms"></button><button class="ghost af" id="b2" style="animation-delay:1000ms"></button></div>
+<div id="ic" class="af" style="animation-delay:1100ms;animation-name:sr"><span class="badge">ILLUSTRATIVE SIMULATION</span><div class="cb"><svg viewBox="0 0 280 168" preserveAspectRatio="none"><polygon points="0.5,0.5 279.5,0.5 279.5,167.5 30,167.5 0.5,137.5" fill="none" stroke="#5ce1ff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><p id="cp"></p><button id="cl" type="button">SKIP_TO_BEYOND ›</button></div></div></div>
+</section>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],pad=n=>String(n).padStart(2,'0'),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+h=s=>{s=String(s);let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0},
+r=(a,b)=>(h(a+'|'+b)%10000)/10000,d=t=>t.replace(/^ /,'▁'),id=t=>h(t)%50000;
+const N=[
+['ENTER','MINDMORPH','Four invisible steps turn your words into a reply. Everything here is an educational simulation, not real model internals.'],
+['INPUT','Where it all begins.','Every conversation starts as plain human language. Type anything: your message becomes the data the rest of the journey is built on.'],
+['TOKENS','Language, in pieces.','Models don’t read words. A tokenizer splits text into tokens: words, word-parts, punctuation. This splitter is a simplified demo; real tokenizers differ.'],
+['VECTORS','Words become numbers.','Each token maps to a list of numbers (a vector). Related meanings land near each other. These 8 values are invented; real vectors have thousands.'],
+['ATTENTION','Understanding context.','Attention lets each token weigh the others. Click a node to see illustrative weights. Real attention weights are learned and are not shown here.'],
+['TRANSFORMER','Inside the engine.','Layers repeat two steps: attention mixes context between tokens, then a feed-forward network transforms each token. Click a block to learn each role.'],
+['PREDICT','Choosing what comes next.','The model scores possible next tokens, converts scores to probabilities, and picks one. Repeated, that writes the reply. These probabilities are illustrative.'],
+['RESPONSE','Intelligence meets humanity.','Tokens stream back one by one and form words. This reply is scripted for the demo; a real model would compose its own answer.'],
+['FEEDBACK','The loop.','Your reaction becomes new context for the next reply. It does not retrain the model; any training on feedback is a separate, offline process.'],
+['BEYOND','Beyond the simulation.','How models are trained, where humans and AI differ, where AI fails, and where it is heading. Pick a topic.']];
+let st=0,M='Why is the sky blue?',chat=[],toks=[],resp='',variant=0,T=[],tr=0;
+const tk=(t,n=40)=>{const a=t.match(/\s?[\w’']+|[^\s\w]/g)||[],o=[];a.forEach(w=>{const s=w[0]==' '?' ':'',b=w.trim();if(b.length>7&&/\w/.test(b)){o.push(s+b.slice(0,4));let q=b.slice(4);while(q.length>4){o.push(q.slice(0,4));q=q.slice(4)}o.push(q)}else o.push(w)});return o.slice(0,n)};
+const reply=(m,v)=>/sky.*blue|blue.*sky/i.test(m)?['The sky looks blue because sunlight is scattered by air molecules. Blue light has a shorter wavelength, so it scatters far more than red, and that scattered blue reaches your eyes from every direction.','Simpler version: air bounces blue light around the most, so the sky looks blue.','Another angle: sunlight holds every color. Tiny air molecules scatter blue much more than red, so blue arrives from all over the sky. At sunset the light travels farther, the blue scatters away, and red and orange remain.'][v%3]:[`Good question. A real model would compose a fresh answer about “${m.slice(0,60)}” here. This demo replays a scripted reply so you can watch tokens appear one at a time.`,'Simpler version: this demo shows a reply being built one token at a time.','Another take: a real model answers again from your message plus the conversation so far, so the wording can change each time.'][v%3];
+/* grid */
+(()=>{let s='';['12.6%','37.5%','61.9%','86.2%'].forEach((l,i)=>s+=`<div class=gv style="left:${l};animation-delay:${600+i*100}ms"></div>`);['32.7%','71.4%'].forEach((t,i)=>s+=`<div class=gh style="top:${t};animation-delay:${800+i*150}ms"></div>`);['32.7%','71.4%'].forEach((t,hi)=>['12.6%','37.5%','61.9%','86.2%'].forEach((l,vi)=>s+=`<div class=pl style="top:${t};left:${l};animation-delay:${1000+(hi*4+vi)*80}ms"><i></i><b></b></div>`));$('#g').innerHTML=s})();
+/* nav */
+N.forEach((n,i)=>{const a=document.createElement('button');a.type='button';a.className='ni af';a.setAttribute('aria-label',`Go to stage ${i+1}: ${n[0]}`);a.style.animationDelay=350+i*60+'ms';a.innerHTML=`<i>${pad(i+1)}.</i><span>${n[0]}</span>`;a.onclick=()=>go(i);$('#nv').append(a);const m=document.createElement('button');m.type='button';m.className='mi';m.setAttribute('aria-label',`Go to stage ${i+1}: ${n[0]}`);m.style.transitionDelay=150+i*60+'ms';m.innerHTML=`<i>${pad(i+1)}.</i><span>${n[0]}</span>`;m.onclick=()=>go(i);$('#mp').append(m)});
+const setMenuOpen=open=>{$('#mn').classList.toggle('op',open);$('#hb').classList.toggle('op',open);$('#hb').setAttribute('aria-expanded',String(open));$('#mn').setAttribute('aria-hidden',String(!open))};$('#hb').onclick=()=>setMenuOpen(!$('#mn').classList.contains('op'));$('#mn .bd').onclick=()=>setMenuOpen(false);
+/* hero nodes */
+const nodesHTML=()=>{const sq=(t,l,dl)=>`<i class=sq style="top:${t}%;left:${l}%;animation-delay:${dl}ms"></i>`,lb=(t,l,ti,de,w,c,dl)=>`<div class="nl ${c}" style="top:${t}%;left:${l}%;animation-delay:${dl}ms"><span>${ti}</span><p style="max-width:${w}px">${de}</p></div>`,ln=(a,dl)=>`<svg class=cl style="animation-delay:${dl}ms"><line x1="${a[0]}%" y1="${a[1]}%" x2="${a[2]}%" y2="${a[3]}%" stroke="rgba(255,255,255,.25)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+return lb(11,33,'[ HUMAN_INPUT ]','A question arrives as raw language.',160,'',1100)+lb(76,3,'[ NEURAL_CORE ]','Billions of parameters transform it, layer by layer.',160,'',1400)+lb(50,78,'[ RESPONSE ]','Tokens stream back to you, one at a time.',180,'r',1700)+[[[45,14,55,14],1200],[[55,14,60,27],1400],[[32,58,20,74],1500],[[20,74,6,74],1700],[[78,53,63,53],1800],[[63,53,50,63],2000]].map(x=>ln(...x)).join('')+sq(27,60,1500)+sq(58,32,1800)+sq(63,50,2100)};
+/* stage renderers */
+const R=[],S=$('#s'),bub=(r,t)=>`<div class="bb ${r=='a'?'ai':''}"><span class=lb>${r=='a'?'[ MINDMORPH_AI ]':'[ HUMAN ]'}</span><div class=bt>${esc(t)}</div></div>`;
+function stream(text,box,done){const t=tk(text,90);let i=0;const iv=setInterval(()=>{if(i>=t.length){clearInterval(iv);done&&done();return}const s=document.createElement('span');s.className='tn';s.textContent=t[i++];box.append(s);const cv=$('#cv');if(cv)cv.scrollTop=1e5},45);T.push(iv)}
+R[0]=e=>e.innerHTML=`<p class="gk sb">A Journey Through the Mind of Artificial Intelligence.</p><p class=sp>What happens between the moment a human asks a question and the moment artificial intelligence responds? Enter the simulation and discover the hidden journey behind every AI conversation.</p><p class=tag>[ INSIDE EVERY CONVERSATION, AN INTELLIGENCE UNFOLDS. ]</p>`;
+R[1]=e=>{e.innerHTML=`<div class=col><div class=glass><span class=lb>[ HUMAN ]</span><div class=row><input type=text id=in maxlength=120 placeholder="Ask anything…"><button class=cta id=send>Send ➤</button></div><div class=chips>${['Why is the sky blue?','What is a black hole?','How do I learn to code?'].map(c=>`<button>${c}</button>`).join('')}</div></div><div class=trk><i id=pkt></i></div><div class=orb id=orb>[ MODEL ]</div></div>`;const inp=$('#in');inp.value=M;inp.oninput=()=>M=inp.value;
+$$('.chips button').forEach(b=>b.onclick=()=>{inp.value=M=b.textContent});
+const send=()=>{M=inp.value.trim()||'Why is the sky blue?';$('#pkt').classList.add('go');T.push(setTimeout(()=>$('#orb').classList.add('hit'),900),setTimeout(()=>go(2,1),1700))};$('#send').onclick=send;inp.onkeydown=ev=>{if(ev.key=='Enter')send()}};
+R[2]=e=>{e.innerHTML=`<span class=lb>[ ${toks.length} TOKENS · ${M.length} CHARACTERS ]</span><div class=tw id=tw>${toks.map((t,i)=>`<div class=tb style="--d:${i*90}ms;--h:${h(t)%80}"><b>${esc(d(t))}</b><small>ID ${id(t)}</small></div>`).join('')}</div><button class=ghost id=feed>Feed tokens to the model ▸</button>`;$('#feed').onclick=()=>{$('#tw').classList.add('fly');T.push(setTimeout(()=>go(3,1),1500))}};
+R[3]=e=>{const L=toks.slice(0,9);e.innerHTML=`<div class=ev2><div class=glass>${L.map((t,i)=>`<div class=er style="animation-delay:${i*110}ms"><b>${esc(d(t))}</b>${Array.from({length:8},(_,k)=>{const x=r(t,k)*2-1;return`<i style="background:rgba(${x>0?'92,225,255':'139,92,255'},${(Math.abs(x)*.6).toFixed(2)});animation-delay:${k*180}ms">${x.toFixed(2)}</i>`}).join('')}</div>`).join('')}<p class=sm>[ 8 of thousands of dimensions ]${toks.length>9?` · +${toks.length-9} more tokens`:''}</p></div><svg class=map viewBox="0 0 300 220">${L.map(t=>{const x=150+(r(t,0)*2-1)*115,y=110+(r(t,1)*2-1)*85;return`<circle cx=${x} cy=${y} r=4 fill="#5ce1ff"/><text x=${x+7} y=${y+4}>${esc(d(t))}</text>`}).join('')}</svg></div>`};
+const A=(f,n)=>{const w=toks.slice(0,n).map((t,j)=>j==f?0:Math.exp(3*r(toks[f]+f,t+j))),s=w.reduce((a,b)=>a+b,0)||1;return w.map(x=>x/s)};
+R[4]=e=>{const L=toks.slice(0,10),n=L.length,P=L.map((_,i)=>{const a=i/n*6.283-1.57;return[320+250*Math.cos(a),160+115*Math.sin(a)]});let f=Math.min(1,n-1);e.innerHTML=`<svg id=at class=att viewBox="0 0 640 320"></svg><p class=sm id=ai2></p>`;
+const draw=()=>{const w=A(f,n);let s='';for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="rgba(255,255,255,.06)"/>`;w.forEach((x,j)=>{if(j!=f)s+=`<line class=f x1="${P[f][0]}" y1="${P[f][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="#8b5cff" stroke-opacity="${Math.min(1,.15+x*2.2)}" stroke-width="${1+x*8}"/>`});P.forEach((p,i)=>s+=`<g data-i="${i}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="${i==f?9:6}" fill="${i==f?'#5ce1ff':'#02030a'}" stroke="#5ce1ff"/><text x="${p[0]}" y="${p[1]+(p[1]<160?-16:24)}" text-anchor="middle">${esc(d(L[i]))}</text></g>`);$('#at').innerHTML=s;const top=w.map((x,j)=>[x,j]).sort((a,b)=>b[0]-a[0]).slice(0,3).filter(a=>a[0]>0);$('#ai2').innerHTML=`[ ILLUSTRATIVE ] “${esc(d(L[f]))}” attends most to: ${top.map(a=>`${esc(d(L[a[1]]))} (${Math.round(a[0]*100)}%)`).join(', ')||'—'}`};
+$('#at').onclick=ev=>{const g=ev.target.closest('[data-i]');if(g){f=+g.dataset.i;draw()}};draw()};
+R[5]=e=>{const cap={a:'ATTENTION: each token gathers information from the other tokens that matter for it.',f:'FEED-FORWARD: a small neural network transforms each token’s representation on its own, applying learned patterns.'};
+e.innerHTML=`<div class=tf><span class=lb>[ EMBEDDED TOKENS ]</span>${[1,2,3,4,5,6].map(i=>`<div class=ly><span>L${i}</span><button class=bk data-k=a>ATTENTION</button><b>→</b><button class=bk data-k=f>FEED-FORWARD</button></div>`).join('')}<span class=lb>[ NEXT-TOKEN SCORES ]</span><p class=glass id=cap style="margin-top:8px;font-size:13px">Click a block. Real models stack dozens of layers; this shows 6.</p></div>`;const bs=$$('.bk');let k=0;T.push(setInterval(()=>{bs.forEach((b,i)=>b.classList.toggle('on',i==k%12));k++},330));e.onclick=ev=>{const b=ev.target.closest('.bk');if(b)$('#cap').textContent=cap[b.dataset.k]}};
+R[6]=e=>{const rt=tk(resp,90),pool=['the','a','is','of','and','light','that','it','in','because','so','this','air','more'];let p=0,iv=0;
+e.innerHTML=`<div class=glass><span class=lb>[ CONTEXT ]</span><p class=ctx>${esc(M)}<br><span id=gn></span><i class=cur></i></p></div><div class=glass id=cd></div><div class=row2><label>TEMPERATURE <b id=tv>1.0</b> <input type=range id=tp min=.3 max=2 step=.1 value=1></label><button class=ghost id=pb>Pick next token ▸</button><button class=ghost id=ap>Auto-play</button></div>`;
+const show=()=>{const cd=$('#cd');if(p>=rt.length){cd.innerHTML='<span class=lb>[ REPLY COMPLETE · '+rt.length+' TOKENS ]</span>';clearInterval(iv);return}const sp=rt[p][0]==' '?' ':'',c=[{t:rt[p],l:3+r(p,9)}];for(let k=0;c.length<4&&k<60;k++){const w=sp+pool[h(p+'x'+k)%pool.length];if(!c.some(o=>o.t.trim()==w.trim()))c.push({t:w,l:1+r(p,k)*1.6})}const Tm=+$('#tp').value,ex=c.map(o=>Math.exp(o.l/Tm)),s=ex.reduce((a,b)=>a+b);c.forEach((o,i)=>o.p=ex[i]/s);c.sort((a,b)=>b.p-a.p);cd.innerHTML=`<span class=lb>[ CANDIDATE NEXT TOKENS · ILLUSTRATIVE ]</span>`+c.map(o=>`<div class="cd" data-t="${o.t==rt[p]?1:0}"><span>${esc(d(o.t))}</span><em><i style="width:${o.p*100}%"></i></em><b>${Math.round(o.p*100)}%</b></div>`).join('')};
+const pick=()=>{if(p>=rt.length)return;const w=$('.cd[data-t="1"]');w&&w.classList.add('sel');const s=document.createElement('span');s.className='tn';s.textContent=rt[p++];$('#gn').append(s);T.push(setTimeout(show,230))};
+$('#tp').oninput=()=>{$('#tv').textContent=(+$('#tp').value).toFixed(1);show()};$('#pb').onclick=pick;
+$('#ap').onclick=()=>{if(iv){clearInterval(iv);iv=0;$('#ap').classList.remove('on')}else{iv=setInterval(pick,420);T.push(iv);$('#ap').classList.add('on')}};show();if(tr)T.push(setTimeout(()=>$('#ap').click(),600))};
+R[7]=e=>{chat=[{r:'h',t:M},{r:'a',t:resp}];e.innerHTML=`<div class=cv id=cv>${bub('h',M)}<div class="bb ai"><span class=lb>[ MINDMORPH_AI ]</span><div id=sb class=bt></div></div></div>`;stream(resp,$('#sb'))};
+R[8]=e=>{if(!chat.length||chat[0].t!==M)chat=[{r:'h',t:M},{r:'a',t:resp}];
+e.innerHTML=`<div class=cv id=cv>${chat.map(c=>bub(c.r,c.t)).join('')}</div><div class=row2><button class=ghost data-f=0>✓ Helpful</button><button class=ghost data-f=1>✕ Not helpful</button><button class=ghost data-f=2>↻ Ask again</button></div><div class=glass><span class=lb>[ CONTEXT WINDOW · SCALED DOWN ]</span><div class=mt><i id=mi></i></div><p class=sm id=mc></p></div>`;
+const meter=()=>{const u=chat.reduce((s,c)=>s+tk(c.t,200).length,0);$('#mi').style.width=Math.min(100,u/160*100)+'%';$('#mc').textContent=`${u} of 160 demo tokens. Every new reply is generated from this whole window. Model weights stay unchanged.`};meter();
+$$('[data-f]').forEach(b=>b.onclick=()=>{const f=+b.dataset.f,u=['✓ Helpful','✕ Not helpful','↻ Ask again'][f],a=f?reply(M,f):'Noted. For the rest of this chat I’ll keep the same style.';chat.push({r:'h',t:u},{r:'a',t:a});const cv=$('#cv');cv.insertAdjacentHTML('beforeend',bub('h',u)+`<div class="bb ai"><span class=lb>[ MINDMORPH_AI ]</span><div class=bt id=nb></div></div>`);const nb=$('#nb');nb.id='';stream(a,nb,meter);meter()})};
+const B=[['TRAINING',`<h3>How LLMs are trained</h3><p>1. Pretraining: predict the next token across enormous text, nudging billions of weights to reduce error. 2. Fine-tuning on examples of good answers. 3. Preference training to make replies more helpful and safe. This all happens before you chat.</p><svg viewBox="0 0 300 120" width="100%" style="max-width:340px"><polyline class=lc pathLength=1 points="${Array.from({length:31},(_,i)=>`${i*10},${20+90*Math.exp(-i/7)}`).join(' ')}"/><text x=4 y=14 style="fill:#5ce1ff;font:10px Manrope">LOSS ↓ (illustrative)</text></svg>`],
+['MINDS',`<h3>AI vs human cognition</h3><div class=tbl><div class=h></div><div class=h>HUMAN</div><div class=h>LLM</div><div>Learns</div><div>Lived experience, senses</div><div>Large text and data corpora</div><div>Meaning</div><div>Grounded in the world</div><div>Statistical patterns in language</div><div>Memory</div><div>Continuous, personal</div><div>Only what is in context</div><div>Unsure?</div><div>Often knows it</div><div>Can sound confident anyway</div></div>`],
+['LIMITS',`<h3>Hallucinations & limits</h3><p>Models optimize for plausible text, not verified truth. They can invent facts, sources and numbers in a fluent voice.</p><div class=fab><span class=lb style="color:#ff8fa3">[ FABRICATED EXAMPLE ]</span>“According to Hartwell &amp; Osei (2019), 83% of sky observers…” This citation is invented to show how fluent but false output can look. Verify anything that matters.</div>`],
+['IMPACT',`<h3>AI in the world</h3><div class=g4><div><b>EDUCATION</b>Patient tutoring, practice questions, feedback on drafts.</div><div><b>BUSINESS</b>Drafting, summarizing, support and analysis at scale.</div><div><b>CREATIVITY</b>Brainstorming, variations, a collaborator to push against.</div><div><b>SCIENCE</b>Literature review, code, hypothesis exploration.</div></div>`],
+['FUTURE',`<h3>Human-AI collaboration</h3><p>The strongest pattern is a loop: humans set goals and judgment, AI drafts and explores, humans verify and decide. Better tools, clearer sources and sensible oversight shape what comes next.</p><div class=g4><div><b>1 · HUMAN</b>Sets the goal</div><div><b>2 · AI</b>Drafts, explores</div><div><b>3 · HUMAN</b>Verifies, decides</div><div><b>4 · BOTH</b>Iterate</div></div>`]];
+R[9]=e=>{e.innerHTML=`<div class=tabs>${B.map((b,i)=>`<button class=ghost data-i=${i}>${b[0]}</button>`).join('')}</div><div class="glass tc" id=tc></div>`;const sel=i=>{$$('.tabs button').forEach((b,j)=>b.classList.toggle('on',i==j));$('#tc').innerHTML=B[i][1]};$$('.tabs button').forEach(b=>b.onclick=()=>sel(+b.dataset.i));sel(0)};
+/* navigation */
+function stopTour(){clearInterval(tr);tr=0}
+function go(n,auto){n=Math.max(0,Math.min(9,n));if(!auto)stopTour();T.forEach(t=>{clearInterval(t);clearTimeout(t)});T=[];st=n;S.classList.toggle('hero',!n);setMenuOpen(false);
+if(n<8){variant=0;resp=reply(M,0)}toks=tk(M);
+$$('.ni').forEach((a,i)=>{a.classList.toggle('act',i==n);if(i==n)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});$('#eb').textContent=`[ ${pad(n+1)} / 10 ] ${N[n][0]}`;const t=$('#t');t.textContent=N[n][1];t.classList.remove('af');void t.offsetWidth;t.classList.add('af');$('#sn').textContent=pad(n+1)+'/10';$('#cp').textContent=N[n][2];
+$('#st').innerHTML=`<p class=note>${N[n][2]}</p><div class=af id=sc></div>`;$('#st').scrollTop=0;R[n]($('#sc'));$('#nodes').innerHTML=n?'':nodesHTML();
+$('#b1').innerHTML=`<span style="font-size:16px;line-height:1">&#10022;</span><span>${n==0?'Explore the Intelligence':n==9?'Replay the Journey':'Next: '+N[n+1][0]}</span>`;$('#b2').textContent=n?'← Back':tr?'Stop Tour':'How It Works';boost=2}
+$('#b1').onclick=()=>go(st==9?0:st+1);
+$('#b2').onclick=()=>{if(st)return go(st-1);if(tr){stopTour();$('#b2').textContent='How It Works'}else{go(1,1);tr=setInterval(()=>st>=9?stopTour():go(st+1,1),7000)}};
+$('#cl').onclick=()=>go(9);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mn').classList.contains('op')){setMenuOpen(false);$('#hb').focus();return}if(/INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(st+1);if(e.key==='ArrowLeft')go(st-1)});
+/* background video */
+let boost=0;const bv=$("#bgv"),motionQuery=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');const syncBackgroundVideo=()=>{if(motionQuery&&motionQuery.matches){bv.pause()}else{const playback=bv.play&&bv.play();if(playback&&playback.catch)playback.catch(()=>{})}};syncBackgroundVideo();if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener('change',syncBackgroundVideo);addEventListener("pointerdown",()=>{if(!motionQuery||!motionQuery.matches){const playback=bv.play&&bv.play();if(playback&&playback.catch)playback.catch(()=>{})}},{once:true});go(0);
+</script></body></html>
