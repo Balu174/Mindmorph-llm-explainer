@@ -1,45 +1,117 @@
-# MINDMORPH — An Interactive Journey Through AI
+<div align="center">
 
-MINDMORPH is an interactive, visual learning experience that introduces the simplified journey behind an AI language-model conversation—from a human prompt through tokenization, vectors, attention, transformer layers, next-token prediction, and a generated response.
+# MINDMORPH
+### Explore the Journey Behind an AI Response
 
-## Explore the experience
+An interactive learning experience that breaks down the core ideas behind Large Language Models (LLMs), from a human prompt to a generated response.
 
-- **Input:** enter a prompt and see how a conversation begins.
-- **Tokens:** explore how text can be split into tokens.
-- **Vectors:** see an illustrative representation of tokens as numbers.
-- **Attention:** explore a simplified view of how tokens can use context.
-- **Transformer:** learn about attention and feed-forward layers.
-- **Prediction and response:** follow an illustrative next-token and response sequence.
-- **Feedback:** explore how feedback can become part of the next conversation context.
-- **Beyond the simulation:** explore model training, human cognition, AI limitations, AI applications, and human–AI collaboration.
+**[Open the MINDMORPH experience](https://balu174.github.io/Mindmorph-llm-explainer/)**
 
-## Important educational note
+</div>
 
-This project is an educational simulation, not a connection to a live AI model. Some values and visualizations are illustrative, and the sample replies are scripted. The experience explains concepts at a high level rather than exposing the internal state of a real model.
+---
+
+## About the project
+
+Large Language Models can feel like a black box. MINDMORPH is designed to make the process easier to understand by presenting an interactive, step-by-step explanation of how text is processed and how an AI-style response is produced.
+
+Instead of presenting the topic as a long technical article, the project guides learners through the main concepts using visual explanations and an interactive demonstration.
+
+## What you can explore
+
+The learning journey introduces concepts such as:
+
+- **Input:** how a human prompt enters the system.
+- **Tokenization:** how text is split into smaller units called tokens.
+- **Embeddings and vectors:** how tokens can be represented numerically.
+- **Context and attention:** how relationships between tokens help a model process context.
+- **Transformer architecture:** the architecture behind many modern language models.
+- **Next-token prediction:** how a language model estimates what token may come next.
+- **Response generation:** how successive predictions form a response.
+- **Feedback:** how feedback can be used in the broader process of improving AI systems.
+
+The experience is organised as a ten-stage learning journey. The stages are intended as a beginner-friendly conceptual explanation, not a complete technical specification of every LLM implementation.
+
+## Interactive experience
+
+MINDMORPH includes an interactive demonstration that lets learners explore the journey from an input prompt through the illustrated processing stages to a sample response.
+
+> **Important:** This project is an educational simulation. Its demonstration uses predefined/scripted responses; it does not connect to a live Large Language Model, train a model, or call an external AI API.
+
+## Technology
+
+The project is implemented as a lightweight static website using:
+
+- HTML
+- CSS
+- JavaScript
+
+There is no backend, database, or package-installation step required to run the current version.
 
 ## Run locally
 
-No build tools, package installation, or backend are required. Open `index.html` in a modern web browser. Keep `mindmorph-background.mp4` beside `index.html`; it is the background video used by the experience.
+You can view the project locally without installing a framework or dependencies.
 
-## Deploy with GitHub Pages
+1. Clone the repository:
 
-1. Open this repository: <https://github.com/Balu174/Mindmorph-llm-explainer>.
-2. Keep `index.html`, `README.md`, `.nojekyll`, and `mindmorph-background.mp4` in the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then save.
-6. After deployment completes, open the site URL shown in the Pages settings. For this repository it is expected to be: <https://balu174.github.io/Mindmorph-llm-explainer/>.
+   ```bash
+   git clone https://github.com/Balu174/Mindmorph-llm-explainer.git
+   ```
 
-## Technologies
+2. Open the downloaded project folder.
+3. Open `index.html` in a browser.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- SVG visualizations
-- Google Fonts (Manrope and Space Grotesk), with local system-font fallbacks
+Alternatively, start a simple local web server from the project folder:
 
-The background video is stored as `mindmorph-background.mp4` so the browser can cache it separately from the HTML. The visual design and learning content remain part of the single-page experience.
+```bash
+python -m http.server 8000
+```
 
-## Accessibility and performance
+Then visit [http://localhost:8000](http://localhost:8000).
 
-The page includes descriptive metadata for browser and link previews, keyboard-operable stage navigation, visible keyboard focus styles, accessible menu state, and reduced-motion support. The background video is an external static asset rather than a large inline data URI.
+## Project structure
+
+```text
+Mindmorph-llm-explainer/
+├── index.html      # Main website and interactive experience
+├── README.md       # Project documentation
+└── .nojekyll       # Prevents GitHub Pages from applying Jekyll processing
+```
+
+## Deployment
+
+This repository is configured for GitHub Pages.
+
+To publish or update the website:
+
+1. Push the website files to the `main` branch.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then save.
+5. Check the **Actions** tab for the Pages deployment workflow.
+
+The published site should be available at:
+
+`https://balu174.github.io/Mindmorph-llm-explainer/`
+
+## Who is this for?
+
+MINDMORPH is intended for students, beginners, and curious learners who want an approachable introduction to the ideas behind Large Language Models before moving on to more detailed mathematics, machine learning, and transformer research.
+
+## Scope and limitations
+
+- The visual journey simplifies complex concepts to make them easier to learn.
+- The sample interaction is scripted and should not be treated as output from a real LLM.
+- Different language models may use different architectures, training methods, and inference techniques; this project does not describe every model in detail.
+
+## Contributing
+
+Suggestions, corrections, and improvements are welcome. You can open an issue to describe an idea or report a problem, or submit a pull request with a proposed change.
+
+---
+
+<div align="center">
+
+**MINDMORPH — Learn the ideas behind the intelligence.**
+
+</div>
